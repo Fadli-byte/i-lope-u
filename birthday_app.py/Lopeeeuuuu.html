@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Happy Birthday Pak Fiqrom 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000, #1a0a0a, #0a0a1a, #000000);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Helvetica Neue', 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+            cursor: none;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Touch ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 157, 0.6), rgba(255, 107, 157, 0));
+            transform: scale(0);
+            animation: rippleEffect 1s ease-out;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes rippleEffect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Enhanced floating hearts */
+        .heart-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            animation: floatUp 6s infinite linear;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 10px rgba(139, 69, 19, 0.7));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(calc(100vh + 50px)) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            25% {
+                transform: translateY(75vh) rotate(90deg) scale(1.2);
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) scale(0.8);
+            }
+            75% {
+                transform: translateY(25vh) rotate(270deg) scale(1.1);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .main-container {
+            text-align: center;
+            z-index: 5;
+            position: relative;
+            padding: 20px;
+            width: 100%;
+            max-width: 90vw;
+        }
+
+        /* Enhanced birthday text */
+        .birthday-text {
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            font-weight: 900;
+            margin-bottom: 2rem;
+            text-shadow: 
+                0 0 5px currentColor,
+                0 0 10px currentColor,
+                0 0 15px currentColor,
+                0 0 20px currentColor;
+            line-height: 1.2;
+        }
+
+        .letter {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(-80px) rotateX(90deg) scale(0.3);
+            animation: revealLetter 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            margin: 0 1px;
+            transition: transform 0.3s ease;
+        }
+
+        .letter:hover, .letter:active {
+            transform: scale(1.3) rotate(10deg);
+            text-shadow: 0 0 30px currentColor;
+        }
+
+        /* Rainbow color sequence */
+        .letter.h1 { animation-delay: 0.1s; color: #ff1744; }
+        .letter.a1 { animation-delay: 0.2s; color: #ff6d00; }
+        .letter.p1 { animation-delay: 0.3s; color: #ffd600; }
+        .letter.p2 { animation-delay: 0.4s; color: #76ff03; }
+        .letter.y1 { animation-delay: 0.5s; color: #00e5ff; }
+        .letter.space { animation-delay: 0.6s; }
+        .letter.b { animation-delay: 0.7s; color: #3d5afe; }
+        .letter.i { animation-delay: 0.8s; color: #d500f9; }
+        .letter.r { animation-delay: 0.9s; color: #ff4081; }
+        .letter.t { animation-delay: 1.0s; color: #ff5722; }
+        .letter.h2 { animation-delay: 1.1s; color: #ffeb3b; }
+        .letter.d { animation-delay: 1.2s; color: #8bc34a; }
+        .letter.a2 { animation-delay: 1.3s; color: #00bcd4; }
+        .letter.y2 { animation-delay: 1.4s; color: #9c27b0; }
+
+        @keyframes revealLetter {
+            0% {
+                opacity: 0;
+                transform: translateY(-80px) rotateX(90deg) scale(0.3);
+            }
+            50% {
+                transform: translateY(15px) rotateX(45deg) scale(1.2);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg) scale(1);
+            }
+        }
+
+        /* Interactive love message */
+        .love-message {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: #ffd93d;
+            margin: 2rem 0;
+            opacity: 0;
+            animation: fadeInMessage 1.2s ease-in forwards;
+            animation-delay: 2.5s;
+            text-shadow: 0 0 15px #ffd93d;
+            background: linear-gradient(45deg, #ffd93d, #ff6b9d, #ffd93d);
+            background-size: 200% 200%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInMessage 1.2s ease-in forwards, textShimmer 3s ease-in-out infinite;
+            animation-delay: 2.5s, 4s;
+        }
+
+        @keyframes textShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeInMessage {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Enhanced heart emojis */
+        .heart-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem 0;
+            gap: 20px;
+        }
+
+        .heart-emoji {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            opacity: 0;
+            animation: heartBounce 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 20px rgba(139, 69, 19, 0.8));
+        }
+
+        .heart-emoji:nth-child(1) { 
+            animation-delay: 3.2s; 
+            color: #8B4513;
+        }
+        .heart-emoji:nth-child(2) { 
+            animation-delay: 3.4s; 
+            color: #D2691E;
+        }
+        .heart-emoji:nth-child(3) { 
+            animation-delay: 3.6s; 
+            color: #8B4513;
+        }
+
+        .heart-emoji:active {
+            transform: scale(1.5) rotate(20deg);
+            filter: drop-shadow(0 0 30px rgba(139, 69, 19, 1));
+        }
+
+        @keyframes heartBounce {
+            0%, 20%, 50%, 80%, 100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            40% {
+                opacity: 0.8;
+                transform: translateY(-30px) scale(1.3) rotate(10deg);
+            }
+            60% {
+                opacity: 0.9;
+                transform: translateY(-15px) scale(1.1) rotate(-5deg);
+            }
+        }
+
+        /* Enhanced celebration text */
+        .celebration-text {
+            font-size: clamp(0.9rem, 3vw, 1.3rem);
+            color: #a8e6cf;
+            margin-top: 2rem;
+            opacity: 0;
+            animation: celebrationPulse 2s ease-in forwards;
+            animation-delay: 4.5s;
+            text-shadow: 0 0 20px #a8e6cf;
+            padding: 0 20px;
+            line-height: 1.4;
+        }
+
+        @keyframes celebrationPulse {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(-10deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        /* Enhanced sparkles */
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #ffd93d, #ff6b9d);
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            box-shadow: 0 0 6px currentColor;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5) rotate(180deg);
+            }
+        }
+
+        /* Touch interaction button */
+        .interaction-hint {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff6b9d;
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            opacity: 0;
+            animation: hintPulse 2s ease-in-out infinite;
+            animation-delay: 6s;
+            z-index: 10;
+            text-align: center;
+            background: rgba(0,0,0,0.7);
+            padding: 10px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes hintPulse {
+            0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+        }
+
+        /* Magic wand cursor effect */
+        .magic-cursor {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ffd93d, transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 15;
+            mix-blend-mode: screen;
+        }
+
+        /* Celebration mode */
+        .celebration-mode .floating-heart {
+            animation-duration: 3s !important;
+        }
+
+        .celebration-mode .sparkle {
+            animation-duration: 1s !important;
+        }
+
+        /* iPhone specific optimizations */
+        @media screen and (max-width: 480px) {
+            .birthday-text {
+                font-size: 2.5rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .love-message {
+                font-size: 1.1rem;
+                margin: 1.5rem 0;
+            }
+            
+            .heart-emoji {
+                font-size: 2.5rem;
+            }
+            
+            .celebration-text {
+                font-size: 1rem;
+                margin-top: 1.5rem;
+            }
+        }
+
+        /* Ultra responsive for small screens */
+        @media screen and (max-width: 320px) {
+            .birthday-text {
+                font-size: 2rem;
+            }
+            
+            .heart-emoji {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="magic-cursor" id="magicCursor"></div>
+    <div class="heart-container" id="heartContainer"></div>
+    <div class="sparkles" id="sparkles"></div>
+    
+    <div class="main-container">
+        <div class="birthday-text" id="birthdayText">
+            <span class="letter h1">H</span>
+            <span class="letter a1">A</span>
+            <span class="letter p1">P</span>
+            <span class="letter p2">P</span>
+            <span class="letter y1">Y</span>
+            <span class="letter space">&nbsp;</span>
+            <span class="letter b">B</span>
+            <span class="letter i">I</span>
+            <span class="letter r">R</span>
+            <span class="letter t">T</span>
+            <span class="letter h2">H</span>
+            <span class="letter d">D</span>
+            <span class="letter a2">A</span>
+            <span class="letter y2">Y</span>
+        </div>
+        
+        <div class="love-message" id="loveMessage">
+            ✨ Untuk Pak Fiqrom tersayang yang selalu bikin hari-hari aku jadi lebih berwarna ✨
+        </div>
+        
+        <div class="heart-row">
+            <span class="heart-emoji" id="heart1">🤎</span>
+            <span class="heart-emoji" id="heart2">💝</span>
+            <span class="heart-emoji" id="heart3">🤎</span>
+        </div>
+        
+        <div class="celebration-text" id="celebrationText">
+            🎂 Selamat ulang tahun Pak Fiqrom! Semoga semua impianmu terwujud! 🎂<br>
+            💕 You're the best thing that ever happened to me, sayang! 💕
+        </div>
+    </div>
+
+    <div class="interaction-hint" id="interactionHint">
+        👆 Coba di klik-klik deh yang! ✨
+    </div>
+
+    <script>
+        let touchCount = 0;
+        let celebrationMode = false;
+        const magicCursor = document.getElementById('magicCursor');
+        
+        // Enhanced floating hearts creation
+        function createFloatingHeart() {
+            const hearts = ['🤎', '💖', '💕', '💗', '💝', '🧡', '🤍'];
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 20) + 'px';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('heartContainer').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        // Enhanced sparkle creation
+        function createSparkle(x = null, y = null) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x ? x + 'px' : Math.random() * 100 + '%';
+            sparkle.style.top = y ? y + 'px' : Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 1 + 's';
+            sparkle.style.animationDuration = (Math.random() * 1 + 1.5) + 's';
+            document.getElementById('sparkles').appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 3000);
+        }
+
+        // Touch ripple effect
+        function createRipple(x, y) {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = (x - 50) + 'px';
+            ripple.style.top = (y - 50) + 'px';
+            ripple.style.width = '100px';
+            ripple.style.height = '100px';
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 1000);
+        }
+
+        // Magic cursor follow
+        document.addEventListener('mousemove', (e) => {
+            magicCursor.style.left = e.clientX + 'px';
+            magicCursor.style.top = e.clientY + 'px';
+            magicCursor.style.opacity = '1';
+        });
+
+        // Enhanced touch interactions
+        function handleTouch(e) {
+            e.preventDefault();
+            touchCount++;
+            
+            const touches = e.touches || [e];
+            for (let touch of touches) {
+                const x = touch.clientX || touch.pageX;
+                const y = touch.clientY || touch.pageY;
+                
+                createRipple(x, y);
+                
+                // Create multiple sparkles around touch point
+                for(let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        createSparkle(
+                            x + (Math.random() - 0.5) * 200,
+                            y + (Math.random() - 0.5) * 200
+                        );
+                    }, i * 50);
+                }
+                
+                // Extra hearts on touch
+                for(let i = 0; i < 3; i++) {
+                    setTimeout(createFloatingHeart, i * 200);
+                }
+            }
+            
+            // Celebration mode after multiple touches
+            if (touchCount >= 5 && !celebrationMode) {
+                enterCelebrationMode();
+            }
+        }
+
+        // Celebration mode
+        function enterCelebrationMode() {
+            celebrationMode = true;
+            document.body.classList.add('celebration-mode');
+            
+            // Massive sparkle explosion
+            for(let i = 0; i < 50; i++) {
+                setTimeout(createSparkle, i * 100);
+            }
+            
+            // Heart rain
+            for(let i = 0; i < 20; i++) {
+                setTimeout(createFloatingHeart, i * 300);
+            }
+            
+            // Hide interaction hint
+            document.getElementById('interactionHint').style.display = 'none';
+            
+            // Change love message
+            setTimeout(() => {
+                document.getElementById('loveMessage').innerHTML = 
+                    '🎉 Happy Birthday Pak Fiqrom! Kamu yang terbaik! 🎉';
+            }, 1000);
+        }
+
+        // Heart emoji interactions
+        document.getElementById('heart1').addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            handleTouch(e);
+            e.target.style.transform = 'scale(1.8) rotate(360deg)';
+            setTimeout(() => {
+                e.target.style.transform = '';
+            }, 600);
+        });
+
+        document.getElementById('heart2').addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            handleTouch(e);
+            e.target.style.transform = 'scale(2) rotate(-360deg)';
+            setTimeout(() => {
+                e.target.style.transform = '';
+            }, 600);
+        });
+
+        document.getElementById('heart3').addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            handleTouch(e);
+            e.target.style.transform = 'scale(1.8) rotate(360deg)';
+            setTimeout(() => {
+                e.target.style.transform = '';
+            }, 600);
+        });
+
+        // Letter interactions
+        document.querySelectorAll('.letter').forEach(letter => {
+            letter.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                letter.style.transform = 'scale(1.5) rotate(20deg)';
+                letter.style.textShadow = '0 0 40px currentColor';
+                
+                setTimeout(() => {
+                    letter.style.transform = '';
+                    letter.style.textShadow = '';
+                }, 400);
+                
+                // Create sparkles around letter
+                for(let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const rect = letter.getBoundingClientRect();
+                        createSparkle(
+                            rect.left + rect.width/2 + (Math.random() - 0.5) * 100,
+                            rect.top + rect.height/2 + (Math.random() - 0.5) * 100
+                        );
+                    }, i * 100);
+                }
+            });
+        });
+
+        // Global touch handler
+        document.addEventListener('touchstart', handleTouch);
+        document.addEventListener('touchmove', handleTouch);
+        
+        // Click handler for desktop
+        document.addEventListener('click', (e) => {
+            handleTouch(e);
+        });
+
+        // Auto animations
+        setInterval(createFloatingHeart, 1000);
+        setInterval(createSparkle, 500);
+        
+        // Device orientation change
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => {
+                location.reload();
+            }, 500);
+        });
+
+        // Prevent scrolling and zooming on iOS
+        document.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+        }, { passive: false });
+        
+        document.addEventListener('gesturestart', (e) => {
+            e.preventDefault();
+        });
+        
+        document.addEventListener('gesturechange', (e) => {
+            e.preventDefault();
+        });
+        
+        document.addEventListener('gestureend', (e) => {
+            e.preventDefault();
+        });
+
+        // Auto hide interaction hint after some time
+        setTimeout(() => {
+            const hint = document.getElementById('interactionHint');
+            if (hint && touchCount < 3) {
+                hint.style.opacity = '0.3';
+            }
+        }, 15000);
+    </script>
+</body>
+</html>
